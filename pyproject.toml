@@ -1,0 +1,105 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "quant-research"
+version = "0.0.1"
+description = "A comprehensive Python quant research toolkit with ML, vectorized backtesting, caching, notebook pipelines (papermill), and HTML reporting"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [
+    { name = "AI Playground" }
+]
+keywords = [
+    "quantitative-finance",
+    "backtesting",
+    "machine-learning",
+    "research",
+    "trading",
+    "papermill",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business :: Financial :: Investment",
+]
+dependencies = [
+    "click>=8.3.1",
+    "diskcache>=5.6.3",
+    "ipykernel>=7.1.0",
+    "joblib>=1.5.3",
+    "kaleido>=1.2.0",
+    "matplotlib>=3.10.8",
+    "nbformat>=5.10.4",
+    "numpy>=2.4.1",
+    "pandas>=3.0.0",
+    "papermill>=2.6.0",
+    "plotly>=6.5.2",
+    "pyyaml>=6.0.3",
+    "quantstats>=0.0.81",
+    "rich>=14.2.0",
+    "riskfolio-lib>=7.0.1",
+    "scikit-learn>=1.8.0",
+    "scipy>=1.17.0",
+    "yfinance>=1.0",
+]
+
+[project.scripts]
+quant-pipeline = "scripts.run_pipeline:cli"
+
+[project.urls]
+Homepage = "https://github.com/ai-playground/quant-research"
+Documentation = "https://github.com/ai-playground/quant-research#readme"
+Repository = "https://github.com/ai-playground/quant-research"
+Issues = "https://github.com/ai-playground/quant-research/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["quant_research"]
+
+[tool.uv]
+dev-dependencies = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.4.0",
+    "mypy>=1.10.0",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["."]
+
+[tool.ruff.lint]
+select = [
+    "E",      # pycodestyle errors
+    "W",      # pycodestyle warnings
+    "F",      # pyflakes
+    "I",      # isort
+    "B",      # flake8-bugbear
+    "C4",     # flake8-comprehensions
+    "UP",     # pyupgrade
+]
+ignore = [
+    "E501",   # line too long (handled by formatter)
+    "B008",   # do not perform function calls in argument defaults
+]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "-v --tb=short"
