@@ -1,0 +1,34 @@
+# quant-research: research, strategies, backtests and live books (workspace ADR 0011). This repo, tomlupo/quant-research,
+# is its main repo: the one `tomlupo/<slug>` names, where box-scripts `project` reads this file from origin (TOM-6528).
+# Its owner is Quark, with no separate PM (Tom 21.11; Tom 26.11: the owner lives only here). Read it with
+# `project show quant-research --json`; the schema is box-scripts' README, **project.toml**.
+version = 1
+slug = "quant-research"
+vault = "vaults/projects/quant-research"
+kind = "pm"
+owner = "quark"
+tracker = "linear"
+
+[[repo]]
+name = "quant-research"   # this main repo: a card with no other repo starts here
+base = "main"
+
+[[repo]]
+name = "quantbox"
+base = "dev"
+
+[[repo]]
+name = "quantbox-lab"
+base = "dev"
+
+[[repo]]
+name = "quantbox-live"
+base = "main"
+
+[[repo]]
+name = "quantbox-datasets"
+base = "dev"
+
+[[repo]]
+name = "quantbox-reporting"
+base = "dev"
