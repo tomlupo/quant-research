@@ -1,0 +1,16 @@
+# Caller: hotl's gate lives in tomlupo/hotl (ADR 0003: a frozen stub). Do not edit here; change hotl.
+# pull_request_target: GitHub runs THIS file from the base branch, so a PR cannot rewrite its own gate.
+# Only what GitHub forces is here: the trigger's types and the token's permissions. The filters (base branch, draft,
+# closed) and the concurrency groups are in the reusable workflow.
+name: hotl-check
+on:
+  pull_request_target:
+    types: [opened, edited, synchronize, ready_for_review, converted_to_draft, reopened, labeled, unlabeled, closed]   # closed: a merge into dev opens the release PR; converted_to_draft withdraws a review request
+  pull_request_review:   # Tom's APPROVED review on the head releases a HITL stop (the reusable job filters who)
+    types: [submitted]
+  workflow_run: {workflows: ['**'], types: [completed]}   # TOM-4902: a BLOCK that waited on a check re-runs once it ends (the reusable job filters)
+jobs:
+  hotl-check:
+    permissions: {contents: write, pull-requests: write, statuses: write, actions: write}
+    uses: tomlupo/hotl/.github/workflows/hotl-check.yml@v0
+    secrets: inherit
