@@ -1,0 +1,13 @@
+# Caller: hotl's gate lives in tomlupo/hotl (ADR 0003: a frozen stub). Do not edit here; change hotl.
+# pull_request_target: GitHub runs THIS file from the base branch, so a PR cannot rewrite its own gate.
+# Only what GitHub forces is here: the trigger's types and the token's permissions. The filters (base branch, draft,
+# closed) and the concurrency groups are in the reusable workflow.
+name: review
+on:
+  pull_request_target:
+    types: [opened, edited, synchronize, ready_for_review, reopened]
+jobs:
+  review:
+    permissions: {contents: read, pull-requests: write, checks: read, statuses: read}
+    uses: tomlupo/hotl/.github/workflows/review.yml@v0
+    secrets: inherit
